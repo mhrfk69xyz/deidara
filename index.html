@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello, everyone!</title>
+  <title>DO NOT OPEN!!</title>
   <style>
     * {
       margin: 0;
@@ -16,199 +16,400 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #0d161f;
+      background-color: #091017;
       color: #f1f5f9;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       overflow: hidden;
       position: relative;
       padding: 20px;
+      perspective: 1000px;
     }
 
-    /* 1. Efek Cahaya Latar Belakang (Ambient Glow) */
+    /* Canvas Partikel Interaktif */
+    #bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Ambient Glow Tetap Dipertahankan */
     .glow {
       position: absolute;
-      width: 380px;
-      height: 380px;
+      width: 420px;
+      height: 420px;
       border-radius: 50%;
-      filter: blur(110px);
+      filter: blur(120px);
       opacity: 0.35;
       z-index: 0;
-      animation: moveGlow 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      animation: moveGlow 9s ease-in-out infinite alternate;
     }
 
     .glow-1 {
-      background: #38bdf8;
-      top: 15%;
-      left: 20%;
+      background: #0ea5e9;
+      top: 12%;
+      left: 18%;
     }
 
     .glow-2 {
-      background: #818cf8;
-      bottom: 15%;
-      right: 20%;
-      animation-delay: 2s;
+      background: #6366f1;
+      bottom: 12%;
+      right: 18%;
+      animation-delay: 2.5s;
     }
 
-    /* 2. Titik-titik Partikel Melayang */
-    .particles span {
-      position: absolute;
-      bottom: -20px;
-      width: 6px;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 50%;
-      animation: floatUp linear infinite;
-    }
-
-    .particles span:nth-child(1) { left: 12%; animation-duration: 9s; animation-delay: 0s; }
-    .particles span:nth-child(2) { left: 28%; width: 8px; height: 8px; animation-duration: 12s; animation-delay: 2s; }
-    .particles span:nth-child(3) { left: 48%; animation-duration: 7s; animation-delay: 4s; }
-    .particles span:nth-child(4) { left: 68%; width: 10px; height: 10px; animation-duration: 14s; animation-delay: 1s; }
-    .particles span:nth-child(5) { left: 85%; animation-duration: 10s; animation-delay: 3s; }
-
-    /* 3. Kartu Utama (Glassmorphism) */
-    .card {
+    /* Pembungkus Kartu untuk Efek Border Berputar & 3D Tilt */
+    .card-wrapper {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      padding: 36px 44px;
-      border-radius: 20px;
-      text-align: center;
-      max-width: 540px;
+      border-radius: 22px;
+      padding: 2px; /* Ketebalan garis border neon */
+      overflow: hidden;
+      max-width: 560px;
       width: 100%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
       opacity: 0;
-      transform: translateY(25px);
-      animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cardEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Badge Status di Atas Teks */
+    /* Cahaya Border yang Berputar */
+    .card-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        transparent,
+        transparent,
+        transparent,
+        #38bdf8,
+        #818cf8,
+        transparent
+      );
+      animation: rotateBorder 4.5s linear infinite;
+      z-index: -1;
+    }
+
+    /* Isi Kartu (Glassmorphism) */
+    .card {
+      background: rgba(15, 24, 34, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 40px 44px;
+      border-radius: 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Kilauan Cahaya Lewat di Dalam Kartu */
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.06),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: shineSweep 6s ease-in-out infinite;
+    }
+
+    /* Badge Status dengan Efek Radar */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(56, 189, 248, 0.12);
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.1);
       border: 1px solid rgba(56, 189, 248, 0.25);
       color: #7dd3fc;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 20px;
-      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+      letter-spacing: 0.8px;
     }
 
-    .dot {
+    .radar-dot {
+      position: relative;
       width: 8px;
       height: 8px;
       background-color: #38bdf8;
       border-radius: 50%;
-      animation: pulseDot 1.4s infinite ease-in-out;
     }
 
-    /* Teks Utama */
+    .radar-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #38bdf8;
+      animation: radarPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Teks Utama dengan Shimmer Halus */
     .message {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 700;
       line-height: 1.4;
-      color: #ffffff;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 50%, #ffffff 100%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: textShimmer 5s linear infinite;
     }
 
-    .wave {
+    .eyes {
       display: inline-block;
-      animation: wiggle 1.8s ease-in-out infinite;
-      transform-origin: 70% 70%;
+      color: initial;
+      -webkit-text-fill-color: initial;
+      animation: lookAround 2.5s ease-in-out infinite;
     }
 
-    /* Teks Pendukung + Animasi Titik Nunggu */
-    .subtext {
+    /* Teks Ketik Otomatis (Typewriter) */
+    .subtext-box {
+      min-height: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       font-size: 0.95rem;
       color: #94a3b8;
     }
 
-    .loading-dots::after {
-      content: '';
-      animation: dots 1.5s steps(4, end) infinite;
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background-color: #38bdf8;
+      margin-left: 4px;
+      animation: blinkCursor 0.8s infinite;
     }
 
-    /* Keyframes Animasi */
+    /* Progress Bar Halus di Bawah Kartu */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      margin-top: 26px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      border-radius: 999px;
+      animation: indeterminateBar 2.2s ease-in-out infinite;
+    }
+
+    /* Keyframes */
     @keyframes moveGlow {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -25px) scale(1.12); }
+      100% { transform: translate(40px, -30px) scale(1.15); }
     }
 
-    @keyframes floatUp {
-      0% { transform: translateY(0) scale(1); opacity: 0; }
-      20% { opacity: 0.6; }
-      100% { transform: translateY(-105vh) scale(1.3); opacity: 0; }
+    @keyframes rotateBorder {
+      100% { transform: rotate(360deg); }
     }
 
-    @keyframes cardEntrance {
-      to {
-        opacity: 1;
-        transform: translateY(0);
+    @keyframes shineSweep {
+      0%, 60% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    @keyframes radarPing {
+      75%, 100% {
+        transform: scale(2.4);
+        opacity: 0;
       }
     }
 
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(0.85); opacity: 0.5; }
-      50% { transform: scale(1.25); opacity: 1; }
+    @keyframes textShimmer {
+      to { background-position: 200% center; }
     }
 
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(12deg); }
-      50% { transform: rotate(-8deg); }
-      75% { transform: rotate(8deg); }
+    @keyframes lookAround {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-3px) rotate(-6deg); }
+      75% { transform: translateX(3px) rotate(6deg); }
     }
 
-    @keyframes dots {
-      0%, 20% { content: ''; }
-      40% { content: '.'; }
-      60% { content: '..'; }
-      80%, 100% { content: '...'; }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes indeterminateBar {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     @media (max-width: 480px) {
-      .card { padding: 28px 22px; }
-      .message { font-size: 1.35rem; }
+      .card { padding: 30px 22px; }
+      .message { font-size: 1.4rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Cahaya Latar -->
+  <!-- Latar Partikel Konstelasi -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Ambient Glow -->
   <div class="glow glow-1"></div>
   <div class="glow glow-2"></div>
 
-  <!-- Partikel Naik -->
-  <div class="particles">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+  <!-- Kartu Utama -->
+  <div class="card-wrapper" id="tilt-card">
+    <div class="card">
+      <div class="badge">
+        <span class="radar-dot"></span>
+        <span>STATUS: STAND BY</span>
+      </div>
 
-  <!-- Kartu Konten -->
-  <div class="card">
-    <div class="badge">
-      <span class="dot"></span>
-      <span>STATUS: MENUNGGU KERJAAN!</span>
+      <h1 class="message">
+        mana sin, nungguin ni kerjaan SO dari lu hehe! <span class="eyes">👀</span>
+      </h1>
+
+      <div class="subtext-box">
+        <span id="typewriter"></span><span class="cursor"></span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-bar"></div>
+      </div>
     </div>
-
-    <h1 class="message">
-      buru sin, kasih gue kerjaan lu!<span class="wave">👀</span>
-    </h1>
-
-    <p class="subtext">
-      Ayolah sin, gabut banget ni gue, dari kemaren kerjaan gue sedikit<span class="loading-dots"></span>
-    </p>
   </div>
 
+  <script>
+    // 1. Efek Ketik Bergantian (Typewriter)
+    const texts = [
+      "Masih mantau hilal kerjaan masuk...",
+      "Kopi udah siap, tinggal nunggu SO turun...",
+      "Refresh terus sampai ada kabar dari Sin..."
+    ];
+    let textIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typeEl = document.getElementById("typewriter");
+
+    function typeEffect() {
+      const current = texts[textIdx];
+      typeEl.textContent = isDeleting
+        ? current.substring(0, charIdx--)
+        : current.substring(0, charIdx++);
+
+      let speed = isDeleting ? 35 : 65;
+
+      if (!isDeleting && charIdx === current.length + 1) {
+        speed = 2000; // Jeda setelah selesai mengetik
+        isDeleting = true;
+      } else if (isDeleting && charIdx < 0) {
+        isDeleting = false;
+        textIdx = (textIdx + 1) % texts.length;
+        charIdx = 0;
+        speed = 400;
+      }
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 2. Efek 3D Tilt Mengikuti Mouse
+    const card = document.getElementById("tilt-card");
+    document.addEventListener("mousemove", (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 35;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 35;
+      card.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+
+    document.addEventListener("mouseleave", () => {
+      card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+    });
+
+    // 3. Partikel Jaringan di Latar Belakang (Canvas)
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.size = Math.random() * 2 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.fillStyle = "rgba(125, 211, 252, 0.35)";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 - dist / 1000})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
 </body>
 </html>
