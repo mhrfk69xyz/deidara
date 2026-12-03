@@ -6,15 +6,44 @@
     <title>Hello</title>
 
     <style>
-        body{
-            background:#111827;
-            color:white;
-            font-family:Arial, sans-serif;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            height:100vh;
-            margin:0;
+        body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f1923;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.greeting {
+  font-size: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlideUp 0.9s ease-out forwards;
+}
+
+.rocket {
+  display: inline-block;
+  animation: floatRocket 2s ease-in-out infinite;
+}
+
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatRocket {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(6deg);
+  }
+}
         }
 
         h1{
