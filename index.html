@@ -1,161 +1,30 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tokopedia Mini</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello</title>
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
+    <style>
+        body{
+            background:#111827;
+            color:white;
+            font-family:Arial, sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
 
-body{
-    background:#f5f5f5;
-}
-
-header{
-    background:#03ac0e;
-    color:white;
-    padding:20px;
-    text-align:center;
-}
-
-.container{
-    width:90%;
-    margin:20px auto;
-}
-
-.products{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
-    gap:20px;
-}
-
-.card{
-    background:white;
-    padding:15px;
-    border-radius:10px;
-    box-shadow:0 2px 10px rgba(0,0,0,0.1);
-}
-
-.card img{
-    width:100%;
-    border-radius:10px;
-}
-
-.card h3{
-    margin-top:10px;
-}
-
-.price{
-    color:#03ac0e;
-    font-weight:bold;
-    margin:10px 0;
-}
-
-button{
-    width:100%;
-    padding:10px;
-    border:none;
-    background:#03ac0e;
-    color:white;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#028a0b;
-}
-
-.cart{
-    margin-top:30px;
-    background:white;
-    padding:20px;
-    border-radius:10px;
-}
-
-.cart ul{
-    margin-top:10px;
-    padding-left:20px;
-}
-</style>
+        h1{
+            font-size:60px;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>🛒 Tokopedia Mini</h1>
-</header>
-
-<div class="container">
-
-    <div class="products">
-
-        <div class="card">
-            <img src="https://picsum.photos/300?1">
-            <h3>Laptop Gaming</h3>
-            <p class="price">Rp 10.000.000</p>
-            <button onclick="beli('Laptop Gaming',10000000)">Beli</button>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300?2">
-            <h3>Mechanical Keyboard</h3>
-            <p class="price">Rp 750.000</p>
-            <button onclick="beli('Mechanical Keyboard',750000)">Beli</button>
-        </div>
-
-        <div class="card">
-            <img src="https://picsum.photos/300?3">
-            <h3>Gaming Mouse</h3>
-            <p class="price">Rp 250.000</p>
-            <button onclick="beli('Gaming Mouse',250000)">Beli</button>
-        </div>
-
-    </div>
-
-    <div class="cart">
-        <h2>Keranjang</h2>
-
-        <ul id="keranjang">
-        </ul>
-
-        <h3 id="total">
-            Total: Rp 0
-        </h3>
-    </div>
-
-</div>
-
-<script>
-
-let total = 0;
-
-function beli(nama,harga){
-
-    let item = document.createElement("li");
-
-    item.innerText =
-        nama + " - Rp " +
-        harga.toLocaleString("id-ID");
-
-    document
-        .getElementById("keranjang")
-        .appendChild(item);
-
-    total += harga;
-
-    document
-        .getElementById("total")
-        .innerText =
-        "Total: Rp " +
-        total.toLocaleString("id-ID");
-}
-
-</script>
+    <h1>Hello, Deidara! 🚀</h1>
 
 </body>
 </html>
